@@ -31,7 +31,7 @@ CI builds Windows, Linux and a universal (Intel + Apple Silicon) macOS binary on
 
 - **Header:** Start/Stop, the shot on screen, **Next shot**, and **Hold** (the move plays back and forth instead of ending).
 - **Shots:** every shot, with a tick box and a one-line description, in four groups: *Camera plane*, *Close-ups*, *Special cameras* and *Action shots*. Each group, and the whole list, has **All**/**None** buttons. The **play** button cuts to that shot straight away, even if it's unticked, so you can preview it. Unticking the shot on screen moves on to the next one. Engine shots are greyed out on aircraft that don't report engine positions.
-- **Camera:** take length, distance, zoom, turn lag, and the pause: how long the camera holds still at the start of each shot before it moves (with Hold on, it also pauses at each end), and whether to keep filming while the sim is paused. **Defaults** resets these but keeps your shot list.
+- **Camera:** take length, distance, zoom, turn lag, and the pause: how long the camera holds still at the start of each shot before it moves (with Hold on, it also pauses at each end), whether to keep filming while the sim is paused, and **Shot name** (show the name of the shot being filmed in the bottom-left corner of the screen, so you know what you're looking at; off by default, `show_shot_name` in `camship.prf`). **Defaults** resets these but keeps your shot list.
 
 Changes apply immediately and are saved by themselves.
 

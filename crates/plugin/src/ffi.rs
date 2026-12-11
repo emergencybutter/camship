@@ -69,6 +69,9 @@ pub const xplm_ControlCameraUntilViewChanges: c_int = 1;
 pub const xplm_ControlCameraForever: c_int = 2;
 pub const xplm_Phase_Window: c_int = 50;
 
+// XPLMGraphics
+pub const xplmFont_Proportional: c_int = 18;
+
 // XPLMScenery
 #[repr(C)]
 #[derive(Clone, Copy, Debug, Default)]
@@ -179,6 +182,10 @@ extern "C" {
         depth_testing: c_int,
         depth_writing: c_int,
     );
+    pub fn XPLMDrawTranslucentDarkBox(l: c_int, t: c_int, r: c_int, b: c_int);
+    pub fn XPLMDrawString(color: *const c_float, x: c_int, y: c_int, s: *const c_char, word_wrap: *const c_int, font: c_int);
+    pub fn XPLMMeasureString(font: c_int, s: *const c_char, num_chars: c_int) -> c_float;
+    pub fn XPLMGetFontDimensions(font: c_int, char_w: *mut c_int, char_h: *mut c_int, digits_only: *mut c_int);
 
     // XPLMDataAccess
     pub fn XPLMFindDataRef(name: *const c_char) -> XPLMDataRef;

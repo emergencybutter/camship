@@ -285,6 +285,12 @@ fn camera(ui: &mut Ui, s: &mut Settings) {
             );
             ui.checkbox(&mut s.film_when_paused, "Keep filming");
             ui.end_row();
+
+            ui.label("Shot name").on_hover_text(
+                "Show the name of the shot being filmed in the bottom-left corner of the screen",
+            );
+            ui.checkbox(&mut s.show_shot_name, "Show on screen");
+            ui.end_row();
         });
     });
 }

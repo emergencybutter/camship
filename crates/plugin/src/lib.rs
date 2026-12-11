@@ -170,7 +170,8 @@ unsafe extern "C" fn take_control_loop(_: c_float, _: c_float, _: c_int, _: *mut
 }
 
 /// Runs every frame, paused or not. Waits a full frame after the request,
-/// like the flight loop, so the chase view is in place first.
+/// like the flight loop, so the chase view is in place first. Also draws the
+/// shot name caption.
 unsafe extern "C" fn frame_tick(_: c_int, _: c_int, _: *mut c_void) -> c_int {
     guard("frame", 1, || {
         let frame = FRAME.with(|f| {
@@ -179,6 +180,9 @@ unsafe extern "C" fn frame_tick(_: c_int, _: c_int, _: *mut c_void) -> c_int {
         });
         if TAKE_AT.with(Cell::get).is_some_and(|at| frame >= at) {
             take_control_now();
+        }
+        if let Some(Some(name)) = with_app(|a| a.caption()) {
+            xp::draw_caption(name);
         }
         1
     })

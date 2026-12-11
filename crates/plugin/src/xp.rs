@@ -37,6 +37,23 @@ pub fn screen_bounds() -> (i32, i32, i32, i32) {
     (l, t, r, b)
 }
 
+/// Draws `text` in a dark box in the bottom-left corner of X-Plane's main
+/// window. Call from a draw callback in the window phase.
+pub fn draw_caption(text: &str) {
+    const MARGIN: c_int = 24;
+    const PAD: c_int = 8;
+    const WHITE: [f32; 3] = [1.0, 1.0, 1.0];
+    let s = cstring(text);
+    unsafe {
+        let (mut _cw, mut ch, mut _digits) = (0, 0, 0);
+        XPLMGetFontDimensions(xplmFont_Proportional, &mut _cw, &mut ch, &mut _digits);
+        let w = XPLMMeasureString(xplmFont_Proportional, s.as_ptr(), s.as_bytes().len() as c_int).ceil() as c_int;
+        let (l, b) = (MARGIN, MARGIN);
+        XPLMDrawTranslucentDarkBox(l, b + ch + 2 * PAD, l + w + 2 * PAD, b);
+        XPLMDrawString(WHITE.as_ptr(), l + PAD, b + PAD + 2, s.as_ptr(), ptr::null(), xplmFont_Proportional);
+    }
+}
+
 #[derive(Clone, Copy)]
 pub struct DataRef(XPLMDataRef);
 
