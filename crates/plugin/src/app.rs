@@ -622,6 +622,14 @@ impl App {
             .collect()
     }
 
+    /// The shot name to caption the screen with, if the user asked for it.
+    pub fn caption(&self) -> Option<&'static str> {
+        if self.state != State::Running || !self.director.settings().show_shot_name {
+            return None;
+        }
+        self.director.current_shot().map(|s| s.name)
+    }
+
     /// One frame of the camera, or `None` to give the camera back.
     pub fn camera_frame(&mut self) -> Option<CameraPose> {
         if self.state != State::Running {

@@ -46,8 +46,9 @@ BASIC USAGE
      - Tick the shots you want. The play button next to a shot cuts to it
        straight away, so you can preview it.
      - Camera: shot length, distance, zoom, turn lag, and the pause (how
-       long the camera holds still at the start of each shot), and whether
-       to keep filming while the sim is paused.
+       long the camera holds still at the start of each shot), whether
+       to keep filming while the sim is paused, and whether to show the
+       name of the current shot in the bottom-left corner of the screen.
    Changes apply immediately and are saved by themselves.
 
 Tips:
